@@ -111,3 +111,15 @@ export const CHARACTER_HIT_HALF_WIDTH = 8;
 export const CHARACTER_HIT_HEIGHT = 24;
 export const TOOL_OVERLAY_VERTICAL_OFFSET = 32;
 export const PULSE_ANIMATION_DURATION_SEC = 1.5;
+
+// ── Model Selection ──────────────────────────────────────────
+export const AVAILABLE_MODELS = [
+  { id: '', label: 'Default' },
+  { id: 'claude-opus-4-5', label: 'Claude Opus 4.5' },
+  { id: 'claude-sonnet-4-5', label: 'Claude Sonnet 4.5' },
+  { id: 'claude-haiku-3-5', label: 'Claude Haiku 3.5' },
+  { id: 'claude-3-7-sonnet-20250219', label: 'Claude 3.7 Sonnet' },
+  { id: 'claude-3-5-sonnet-20241022', label: 'Claude 3.5 Sonnet' },
+  { id: 'claude-3-5-haiku-20241022', label: 'Claude 3.5 Haiku' },
+  { id: 'claude-3-opus-20240229', label: 'Claude 3 Opus' },
+] as const;

@@ -6,11 +6,13 @@ import { SettingsModal } from './SettingsModal.js';
 
 interface BottomToolbarProps {
   isEditMode: boolean;
-  onOpenClaude: () => void;
+  onOpenClaude: (model: string) => void;
   onToggleEditMode: () => void;
   isDebugMode: boolean;
   onToggleDebugMode: () => void;
   workspaceFolders: WorkspaceFolder[];
+  defaultModel: string;
+  onSetDefaultModel: (model: string) => void;
 }
 
 const panelStyle: React.CSSProperties = {
@@ -51,6 +53,8 @@ export function BottomToolbar({
   isDebugMode,
   onToggleDebugMode,
   workspaceFolders,
+  defaultModel,
+  onSetDefaultModel,
 }: BottomToolbarProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -76,13 +80,17 @@ export function BottomToolbar({
     if (hasMultipleFolders) {
       setIsFolderPickerOpen((v) => !v);
     } else {
-      onOpenClaude();
+      onOpenClaude(defaultModel);
     }
   };
 
   const handleFolderSelect = (folder: WorkspaceFolder) => {
     setIsFolderPickerOpen(false);
-    vscode.postMessage({ type: 'openClaude', folderPath: folder.path });
+    vscode.postMessage({
+      type: 'openClaude',
+      folderPath: folder.path,
+      ...(defaultModel ? { model: defaultModel } : {}),
+    });
   };
 
   return (
@@ -185,6 +193,8 @@ export function BottomToolbar({
           onClose={() => setIsSettingsOpen(false)}
           isDebugMode={isDebugMode}
           onToggleDebugMode={onToggleDebugMode}
+          defaultModel={defaultModel}
+          onSetDefaultModel={onSetDefaultModel}
         />
       </div>
     </div>
