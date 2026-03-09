@@ -40,7 +40,7 @@ export interface EditorActions {
   panRef: React.MutableRefObject<{ x: number; y: number }>;
   saveTimerRef: React.MutableRefObject<ReturnType<typeof setTimeout> | null>;
   setLastSavedLayout: (layout: OfficeLayout) => void;
-  handleOpenClaude: () => void;
+  handleOpenClaude: (model: string) => void;
   handleToggleEditMode: () => void;
   handleToolChange: (tool: EditToolType) => void;
   handleTileTypeChange: (type: TileTypeVal) => void;
@@ -102,8 +102,8 @@ export function useEditorActions(
     [getOfficeState, editorState, saveLayout],
   );
 
-  const handleOpenClaude = useCallback(() => {
-    vscode.postMessage({ type: 'openClaude' });
+  const handleOpenClaude = useCallback((model: string) => {
+    vscode.postMessage({ type: 'openClaude', ...(model ? { model } : {}) });
   }, []);
 
   const handleToggleEditMode = useCallback(() => {

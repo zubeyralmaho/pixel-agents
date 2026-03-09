@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { BottomToolbar } from './components/BottomToolbar.js';
 import { DebugView } from './components/DebugView.js';
@@ -137,7 +137,19 @@ function App() {
     layoutReady,
     loadedAssets,
     workspaceFolders,
+    defaultModel,
   } = useExtensionMessages(getOfficeState, editor.setLastSavedLayout, isEditDirty);
+
+  const [currentModel, setCurrentModel] = useState('');
+
+  // Sync defaultModel from extension settings once received
+  useEffect(() => {
+    setCurrentModel(defaultModel);
+  }, [defaultModel]);
+
+  const handleSetDefaultModel = useCallback((model: string) => {
+    setCurrentModel(model);
+  }, []);
 
   const [isDebugMode, setIsDebugMode] = useState(false);
 
@@ -265,6 +277,8 @@ function App() {
         isDebugMode={isDebugMode}
         onToggleDebugMode={handleToggleDebugMode}
         workspaceFolders={workspaceFolders}
+        defaultModel={currentModel}
+        onSetDefaultModel={handleSetDefaultModel}
       />
 
       {editor.isEditMode && editor.isDirty && (

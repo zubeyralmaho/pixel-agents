@@ -51,6 +51,7 @@ export interface ExtensionMessageState {
   layoutReady: boolean;
   loadedAssets?: { catalog: FurnitureAsset[]; sprites: Record<string, string[][]> };
   workspaceFolders: WorkspaceFolder[];
+  defaultModel: string;
 }
 
 function saveAgentSeats(os: OfficeState): void {
@@ -80,6 +81,7 @@ export function useExtensionMessages(
     { catalog: FurnitureAsset[]; sprites: Record<string, string[][]> } | undefined
   >();
   const [workspaceFolders, setWorkspaceFolders] = useState<WorkspaceFolder[]>([]);
+  const [defaultModel, setDefaultModel] = useState('');
 
   // Track whether initial layout has been loaded (ref to avoid re-render)
   const layoutReadyRef = useRef(false);
@@ -374,6 +376,9 @@ export function useExtensionMessages(
       } else if (msg.type === 'settingsLoaded') {
         const soundOn = msg.soundEnabled as boolean;
         setSoundEnabled(soundOn);
+        if (typeof msg.defaultModel === 'string') {
+          setDefaultModel(msg.defaultModel);
+        }
       } else if (msg.type === 'furnitureAssetsLoaded') {
         try {
           const catalog = msg.catalog as FurnitureAsset[];
@@ -402,5 +407,6 @@ export function useExtensionMessages(
     layoutReady,
     loadedAssets,
     workspaceFolders,
+    defaultModel,
   };
 }

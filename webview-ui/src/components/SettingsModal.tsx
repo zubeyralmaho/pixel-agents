@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { AVAILABLE_MODELS } from '../constants.js';
 import { isSoundEnabled, setSoundEnabled } from '../notificationSound.js';
 import { vscode } from '../vscodeApi.js';
 
@@ -8,6 +9,8 @@ interface SettingsModalProps {
   onClose: () => void;
   isDebugMode: boolean;
   onToggleDebugMode: () => void;
+  defaultModel: string;
+  onSetDefaultModel: (model: string) => void;
 }
 
 const menuItemBase: React.CSSProperties = {
@@ -30,6 +33,8 @@ export function SettingsModal({
   onClose,
   isDebugMode,
   onToggleDebugMode,
+  defaultModel,
+  onSetDefaultModel,
 }: SettingsModalProps) {
   const [hovered, setHovered] = useState<string | null>(null);
   const [soundLocal, setSoundLocal] = useState(isSoundEnabled);
@@ -98,6 +103,45 @@ export function SettingsModal({
           </button>
         </div>
         {/* Menu items */}
+        {/* Model selection */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            width: '100%',
+            padding: '6px 10px',
+            fontSize: '24px',
+            color: 'rgba(255, 255, 255, 0.8)',
+          }}
+        >
+          <span>Model</span>
+          <select
+            value={defaultModel}
+            onChange={(e) => {
+              const model = e.target.value;
+              onSetDefaultModel(model);
+              vscode.postMessage({ type: 'setDefaultModel', model });
+            }}
+            style={{
+              background: 'var(--pixel-btn-bg)',
+              color: 'var(--pixel-text)',
+              border: '2px solid var(--pixel-border)',
+              borderRadius: 0,
+              fontSize: '20px',
+              padding: '2px 4px',
+              cursor: 'pointer',
+              outline: 'none',
+              maxWidth: 160,
+            }}
+          >
+            {AVAILABLE_MODELS.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </div>
         <button
           onClick={() => {
             vscode.postMessage({ type: 'openSessionsFolder' });

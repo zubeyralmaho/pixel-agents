@@ -38,6 +38,7 @@ export async function launchNewTerminal(
   webview: vscode.Webview | undefined,
   persistAgents: () => void,
   folderPath?: string,
+  model?: string,
 ): Promise<void> {
   const folders = vscode.workspace.workspaceFolders;
   const cwd = folderPath || folders?.[0]?.uri.fsPath;
@@ -50,7 +51,8 @@ export async function launchNewTerminal(
   terminal.show();
 
   const sessionId = crypto.randomUUID();
-  terminal.sendText(`claude --session-id ${sessionId}`);
+  const modelFlag = model ? ` --model ${model}` : '';
+  terminal.sendText(`claude${modelFlag} --session-id ${sessionId}`);
 
   const projectDir = getProjectDirPath(cwd);
   if (!projectDir) {
